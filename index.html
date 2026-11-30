@@ -1,3 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
 <title>Heat_Map Brick Edition</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -437,6 +444,86 @@ main > section:nth-of-type(5) { --b: var(--lego-green); } main > section:nth-of-
 details.fold > summary { border-radius: 8px; }
 footer { background: radial-gradient(circle at 10px 5px, var(--stud) 0 3.6px, transparent 4.2px) 0 0 / 20px 10px repeat-x; padding-top: calc(var(--s5) + 10px); }
 
+</style>
+<style id="finish">
+/* Visual finish (step 1): ink outlines with thick bottom edges, score towers, hero badges, closing block.
+   Layered on top of the brick edition. Nothing in the underlying sections or data changes. */
+:root { --ink-line: #232a3f; --ink-soft: rgba(35,42,63,.28); --navy: #16213a; }
+
+/* ---- 1. outlines and thick bottom edges ---- */
+body .card, body .vz-stat, body .vz-card, body .app-step, body .story-card, body .cost-grid, body .cost-stats div, body .ps, body .hero-stage, body .hero .kpi, body details.fold > summary {
+  border: 2px solid var(--ink-line); box-shadow: 0 4px 0 var(--ink-line); }
+.hero .kpi.hero-kpi, .hero .kpi { border-top-width: 2px; border-top-color: var(--ink-line); }
+.card:hover, .app-step:hover { box-shadow: 0 6px 0 var(--ink-line); }
+body .hw-steps button { border: 2px solid var(--ink-soft); box-shadow: 0 2px 0 var(--ink-soft); }
+body .hw-steps button.on { border-color: var(--ink-line); box-shadow: 0 3px 0 var(--ink-line); }
+body .ps-o, body .xp-tile { border: 1.5px solid var(--ink-soft); box-shadow: 0 2px 0 var(--ink-soft); }
+body .story-view, body .hw-stage { border: 2px solid var(--ink-line); box-shadow: 0 4px 0 var(--ink-line); }
+body .story-card::before { box-shadow: -2px 2px 0 var(--ink-line); left: -10px; }
+
+/* buttons: same finish, and they press down */
+.chip, .btn { border: 2px solid var(--ink-line); box-shadow: 0 2px 0 var(--ink-line); color: var(--text-primary); background: var(--surface-raised); }
+.chip:active, .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0 0 var(--ink-line); }
+.chip[aria-pressed="true"], .chip[aria-checked="true"], .btn[aria-pressed="true"] { background: var(--lego-yellow); color: #2c2300; box-shadow: 0 2px 0 var(--ink-line); }
+.h3-chips { border: 0; background: transparent; }
+
+/* ---- 2. score towers (replace the first three headline cards) ---- */
+.scores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, .95fr); gap: var(--s5); align-items: end; margin-top: var(--s6); }
+.scores #kpis { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); margin: 0; align-self: stretch; grid-auto-rows: 1fr; }
+.scores #kpis .kpi:nth-child(-n+3) { display: none; }
+.scores #kpis .kpi.hero-kpi { grid-column: auto; }
+.scores #kpis .kpi { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px 16px; }
+.scores #kpis .kpi .lab { padding: 0 22px; font-size: 14px; }
+body .scores #kpis .kpi .val { font-size: clamp(38px, 4vw, 54px); margin: 10px 0 0; }
+.tower { display: flex; flex-direction: column; min-width: 0; }
+.tower-card { background: var(--surface-raised); border: 2px solid var(--ink-line); border-radius: 10px; box-shadow: 0 4px 0 var(--ink-line); padding: 12px 14px; text-align: center; }
+.tower-card .v { font: 600 clamp(32px, 3.4vw, 46px)/1 var(--display); color: var(--c-dark); font-variant-numeric: tabular-nums; }
+.tower-card .l { font-weight: 600; font-size: 14px; margin-top: 4px; }
+.tower-card .s { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+.tower-card .d { font-size: 12px; color: var(--success-text); margin-top: 5px; line-height: 1.4; }
+/* every tower shares one scale: the dashed outline is 1.0, each brick is 0.1 */
+.tower-shaft { position: relative; height: 200px; margin: 18px 12% 0; }
+.tower-shaft::before { content: ""; position: absolute; inset: 0; border: 2px dashed var(--ink-soft); border-bottom: 0; border-radius: 6px 6px 0 0; }
+.tower-fill { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column-reverse; transform-origin: bottom; animation: tower-rise 1s cubic-bezier(.2,.8,.2,1) both; }
+.tower-brick { height: 20px; flex: none; background: var(--c); border: 2px solid var(--ink-line); border-radius: 3px; box-shadow: inset 0 -4px 0 rgba(0,0,0,.18), inset 0 2px 0 rgba(255,255,255,.28); }
+.tower-fill::after { content: ""; order: 1; height: 7px; margin: 0 8%; background: radial-gradient(ellipse 13px 7px at 50% 100%, var(--c) 0 98%, transparent 100%) 0 0 / 25% 7px repeat-x; filter: drop-shadow(0 -2px 0 var(--ink-line)); }
+.tower-base { height: 6px; background: var(--ink-line); border-radius: 3px; }
+.tower-ref { position: absolute; left: -6px; right: -6px; height: 0; border-top: 2px dotted var(--ink-line); z-index: 2; }
+.tower-ref span { position: absolute; right: 0; bottom: 2px; font: 600 11px/1 var(--mono); background: var(--surface-raised); padding: 2px 5px; border-radius: 3px; white-space: nowrap; }
+.tower-note { grid-column: 1 / -1; font-size: 12px; color: var(--text-muted); margin: 0; }
+@keyframes tower-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (max-width: 980px) { .scores { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); } .scores #kpis { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .scores { grid-template-columns: minmax(0, 1fr); } .scores #kpis { grid-template-columns: minmax(0, 1fr); } .tower-shaft { margin-inline: 22%; } }
+
+/* ---- 3. badges around the India map (wide screens only, so they never cover it) ---- */
+.map-badge { position: absolute; z-index: 3; display: flex; gap: 9px; align-items: center; max-width: 172px; background: var(--surface-raised); border: 2px solid var(--ink-line); border-radius: 12px; box-shadow: 0 3px 0 var(--ink-line); padding: 8px 11px; pointer-events: none; animation: badge-bob 5s ease-in-out infinite; }
+.map-badge i { flex: none; width: 22px; height: 15px; border-radius: 3px; border: 1.5px solid var(--ink-line); background: var(--c); box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); position: relative; }
+.map-badge i::before, .map-badge i::after { content: ""; position: absolute; top: -5px; width: 6px; height: 3px; border: 1.5px solid var(--ink-line); border-bottom: 0; background: var(--c); border-radius: 2px 2px 0 0; }
+.map-badge i::before { left: 2px; } .map-badge i::after { right: 2px; }
+.map-badge b { display: block; font: 600 13px/1.2 var(--display); }
+.map-badge span { display: block; font-size: 11px; line-height: 1.3; color: var(--text-muted); }
+.map-badge.b1 { right: 14px; top: 40px; }
+.map-badge.b2 { right: 14px; top: 262px; animation-delay: -1.7s; }
+.map-badge.b3 { left: 12px; top: 330px; animation-delay: -3.3s; }
+@keyframes badge-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (max-width: 1179px) { .map-badge { display: none; } }
+
+/* ---- 4. closing block ---- */
+.closing { padding-block: var(--s5) var(--s7); }
+.closing-box { background: var(--navy); color: #fff; border: 2px solid var(--ink-line); border-radius: 22px; box-shadow: 0 6px 0 #0a1020; padding: clamp(24px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s6); align-items: center; }
+.closing-box .k { font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #f2cd37; }
+.closing-box h2 { color: #fff; font: 500 clamp(28px, 3.8vw, 46px)/1.1 var(--display); margin: 14px 0 12px; text-wrap: balance; }
+.closing-box p { color: #c3cde2; margin: 0; max-width: 34em; }
+.closing-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s5); }
+.closing-actions a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 8px; border: 2px solid #0a1020; box-shadow: 0 3px 0 #0a1020; }
+.closing-actions a.main { background: #f2cd37; color: #231c00; }
+.closing-actions a.alt { background: #fff; color: #16213a; }
+.closing-actions a:active { transform: translateY(3px); box-shadow: none; }
+.closing-actions a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.closing-stack { justify-self: end; width: 100%; max-width: 280px; }
+@media (max-width: 760px) { .closing-box { grid-template-columns: minmax(0, 1fr); } .closing-stack { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { .tower-fill, .map-badge { animation: none; } }
 </style>
 <header class="topbar">
   <div class="wrap">
@@ -3508,3 +3595,70 @@ HM.register('terrain3d', () => { buildTerrain(); if (terr) { terr.recolor(); ter
 })();
 
 </script>
+<script>
+(function () {
+  try {
+    var D = window.HM_DATA; if (!D || document.getElementById('scores')) return;
+    var f2 = function (v) { return Number(v).toFixed(2); };
+    var mean = D.perCity.mean, first = D.metrics.models.rows[0];
+    var rows = D.perCity.cities.slice().sort(function (a, b) { return b.R2_within - a.R2_within; });
+    var jaipurHot = D.metrics.hotspot_detection.cities.Jaipur, jaipurCool = D.cooling.rows[0];
+
+    /* ---- score towers: one scale for all three, full outline = 1.0, one brick = 0.1 ---- */
+    var H = 200;
+    function plus(now, before) { return '▲ +' + f2(now - before) + ' vs first model (' + f2(before) + ')'; }
+    function tower(o) {
+      var px = o.v * H, whole = Math.floor(px / 20 + 1e-6), rest = px - whole * 20, bricks = '', i;
+      for (i = 0; i < whole; i++) bricks += '<div class="tower-brick"><\/div>';
+      if (rest > 0.5) bricks += '<div class="tower-brick" style="height:' + rest.toFixed(1) + 'px' + (rest < 8 ? ';box-shadow:none' : '') + '"><\/div>';
+      return '<div class="tower" style="--c:' + o.c + ';--c-dark:' + o.dark + '"><div class="tower-card"><div class="v">' + f2(o.v) + '<\/div><div class="l">' + o.label + '<\/div><div class="s">' + o.sub + '<\/div><div class="d">' + o.delta + '<\/div><\/div>' +
+        '<div class="tower-shaft" role="img" aria-label="' + o.label + ' ' + f2(o.v) + ' on a scale from 0 to 1">' + (o.ref != null ? '<div class="tower-ref" style="bottom:' + (o.ref * H) + 'px"><span>' + o.refText + '<\/span><\/div>' : '') + '<div class="tower-fill" style="animation-delay:' + o.delay + 's">' + bricks + '<\/div><\/div><div class="tower-base"><\/div><\/div>';
+    }
+    var kpis = document.getElementById('kpis');
+    if (kpis) {
+      var box = document.createElement('div'); box.className = 'scores'; box.id = 'scores';
+      box.innerHTML =
+        tower({v: mean.R2_within, label: 'R² inside the city', sub: f2(mean.R2_anomaly) + ' with each city’s offset removed', delta: plus(mean.R2_anomaly, first.R2_anomaly) + ', offset removed', c: '#0a66c2', dark: '#08508f', delay: 0}) +
+        tower({v: mean.hot_AUC, label: 'Hotspot AUC', sub: 'finds each city’s hottest 10 % of pixels', delta: plus(mean.hot_AUC, first.hot_AUC), c: '#c91a09', dark: '#a31407', ref: 0.5, refText: 'random = 0.50', delay: 0.15}) +
+        tower({v: mean.spearman, label: 'Rank match (Spearman)', sub: 'orders places from cool to hot', delta: plus(mean.spearman, first.spearman), c: '#237841', dark: '#1b5f33', delay: 0.3});
+      kpis.parentNode.insertBefore(box, kpis);
+      box.appendChild(kpis);
+      var note = document.createElement('p'); note.className = 'tower-note';
+      note.textContent = 'Means of the 10 held-out cities. All towers use one scale: the dashed outline is 1.00 and each full brick is 0.10.';
+      box.appendChild(note);
+    }
+
+    /* ---- badges beside the India map ---- */
+    var stage = document.querySelector('.hero-stage');
+    if (stage) {
+      [['b1', '#f2cd37', 'Top held-out city', rows[0].city + ' · R² ' + f2(rows[0].R2_within)],
+       ['b2', '#c91a09', 'Jaipur hotspots', 'recall ' + f2(jaipurHot.recall) + ' · precision ' + f2(jaipurHot.precision)],
+       ['b3', '#237841', jaipurCool.veg_dose_pct + ' % trees', 'close Jaipur’s modelled ' + Number(jaipurCool.pred_gap_C).toFixed(1) + ' °C gap']].forEach(function (b) {
+        var el = document.createElement('div'); el.className = 'map-badge ' + b[0]; el.style.setProperty('--c', b[1]);
+        el.innerHTML = '<i aria-hidden="true"><\/i><div><b>' + b[2] + '<\/b><span>' + b[3] + '<\/span><\/div>';
+        stage.appendChild(el);
+      });
+    }
+
+    /* ---- closing block ---- */
+    var main = document.querySelector('main');
+    if (main) {
+      var stack = '<svg class="closing-stack" viewBox="0 0 280 190" aria-hidden="true">';
+      [['#c91a09', 40, 140, 200], ['#f2cd37', 60, 103, 160], ['#0a66c2', 80, 66, 120], ['#237841', 100, 29, 80]].forEach(function (s) {
+        var i, n = Math.round(s[3] / 40);
+        for (i = 0; i < n; i++) stack += '<rect x="' + (s[1] + i * 40 + 9) + '" y="' + (s[2] - 9) + '" width="22" height="11" rx="3" fill="' + s[0] + '" stroke="#0a1020" stroke-width="2"/>';
+        stack += '<rect x="' + s[1] + '" y="' + s[2] + '" width="' + s[3] + '" height="37" rx="5" fill="' + s[0] + '" stroke="#0a1020" stroke-width="2.5"/>';
+      });
+      stack += '<\/svg>';
+      var sec = document.createElement('section'); sec.className = 'closing';
+      sec.innerHTML = '<div class="wrap"><div class="closing-box"><div><span class="k">ISRO problem statement<\/span><h2>Want to check the work?<\/h2>' +
+        '<p>Optimizing urban heat mitigation and cooling strategies via AI/ML. The code, the pipeline and the README tables behind these numbers are in the repository.<\/p>' +
+        '<div class="closing-actions"><a class="main" href="https://github.com/Rounaksondawale/Heat_Map" target="_blank" rel="noopener">Open the repository<\/a><a class="alt" href="#top">Back to the top<\/a><\/div><\/div>' + stack + '<\/div><\/div>';
+      main.appendChild(sec);
+    }
+  } catch (e) { console.error('finish', e); }
+})();
+
+</script>
+</body>
+</html>
