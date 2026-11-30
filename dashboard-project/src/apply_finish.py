@@ -1,18 +1,20 @@
-"""Write dashboard-preview.html: the brick edition plus the step-1 visual finish, as a complete HTML document.
-dashboard-lego.html and the live index.html are not modified.
+"""Write dashboard-preview.html: the brick edition plus the extra UI layers, as a complete HTML document.
+dashboard-lego.html and the live index.html are not modified (publishing = copying the preview over index.html).
 Usage: python dashboard-project/src/apply_finish.py      (run after apply_lego.py)"""
 import pathlib
 
 SRC = pathlib.Path(__file__).resolve().parent
 ROOT = SRC.parent
-page = (ROOT / "dashboard-lego.html").read_text(encoding="utf-8")
-css = (SRC / "finish.css").read_text(encoding="utf-8")
-js = (SRC / "finish.js").read_text(encoding="utf-8").replace("</", "<\\/")
+LAYERS = ["finish", "flow"]   # visual finish (step 1); page flow: problem-first cards and Results tabs (step 2)
 
+page = (ROOT / "dashboard-lego.html").read_text(encoding="utf-8")
 anchor = '<header class="topbar">'
 assert anchor in page, "header anchor not found"
-page = page.replace(anchor, '<style id="finish">\n' + css + "</style>\n" + anchor, 1)
-page = page.rstrip() + "\n<script>\n" + js + "\n</script>\n"
+css = "".join('<style id="%s">\n%s</style>\n' % (n, (SRC / (n + ".css")).read_text(encoding="utf-8")) for n in LAYERS)
+page = page.replace(anchor, css + anchor, 1).rstrip() + "\n"
+for n in LAYERS:
+    js = (SRC / (n + ".js")).read_text(encoding="utf-8").replace("</", "<\\/")
+    page += "<script>\n" + js + "\n</script>\n"
 
 doc = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
