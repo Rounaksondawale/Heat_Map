@@ -1,0 +1,77 @@
+/* Step 4: the five-step 3D replay. Takes the place of the scroll story. All classes are prefixed r3-. */
+#story .r3-wrap { max-width: 1320px; }
+.r3-stage { position: relative; height: clamp(600px, calc(100vh - 110px), 740px); background: linear-gradient(#e6edf5, #f6f7f4); border: 2px solid var(--ink-line); border-radius: 18px; box-shadow: 0 5px 0 var(--ink-line); overflow: hidden; scroll-margin-top: calc(var(--nav-h) + 10px); }
+.r3-view { position: absolute; inset: 0; }
+.r3-view canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.r3-view canvas:active { cursor: grabbing; }
+.r3-leader { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.r3-leader path { fill: none; stroke: var(--lego-blue); stroke-width: 2.5; stroke-dasharray: 2 7; stroke-linecap: round; }
+.r3-leader circle { fill: #fff; stroke: var(--lego-blue); stroke-width: 3; }
+.r3-tags span { position: absolute; left: 0; top: 0; font: 600 13px/1 var(--display); background: var(--surface-raised); border: 2px solid var(--ink-line); border-radius: 8px; padding: 6px 9px; box-shadow: 0 2px 0 var(--ink-line); white-space: nowrap; pointer-events: none; transition: opacity .25s; }
+.r3-head { position: absolute; z-index: 2; left: 22px; top: 20px; max-width: 500px; display: flex; gap: 14px; align-items: flex-start; pointer-events: none; }
+.r3-guide { flex: none; width: 86px; height: 86px; border-radius: 50%; border: 2px solid var(--ink-line); box-shadow: 0 3px 0 var(--ink-line); background: #ddd no-repeat; }
+.r3-head h3 { font: 600 clamp(22px, 2.5vw, 30px)/1.12 var(--display); margin: 0 0 6px; text-wrap: balance; }
+.r3-head p { margin: 0; color: #3d465c; font-size: 15px; line-height: 1.5; }
+.r3-panel { position: absolute; z-index: 2; right: 20px; top: 20px; width: 308px; max-height: calc(100% - 100px); overflow-y: auto; background: var(--surface-raised); border: 2px solid var(--ink-line); border-radius: 14px; box-shadow: 0 4px 0 var(--ink-line); padding: 16px; }
+.r3-k { display: block; font: 600 11px/1.35 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+.r3-big { font: 600 50px/1 var(--display); margin: 8px 0 2px; font-variant-numeric: tabular-nums; }
+.r3-u { font-size: 13px; color: var(--text-muted); }
+.r3-meter { margin-top: 12px; }
+.r3-meter div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; line-height: 1.35; }
+.r3-meter b { font: 600 13px var(--mono); }
+.r3-meter i { display: block; height: 12px; margin-top: 4px; background: var(--grid); border: 1.5px solid var(--ink-line); border-radius: 6px; overflow: hidden; }
+.r3-meter em { display: block; height: 100%; background: var(--lego-blue); }
+.r3-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.r3-facts div { border: 1.5px solid var(--ink-soft); border-radius: 8px; padding: 9px 10px; }
+.r3-facts b { display: block; font: 600 24px/1 var(--display); }
+.r3-facts span { display: block; font-size: 11px; line-height: 1.35; color: var(--text-muted); margin-top: 4px; }
+.r3-stack { display: flex; height: 24px; margin-top: 12px; border: 1.5px solid var(--ink-line); border-radius: 6px; overflow: hidden; }
+.r3-stack i { display: block; height: 100%; }
+.r3-keys { list-style: none; margin: 10px 0 0; padding: 0; font-size: 13px; }
+.r3-keys li { display: flex; align-items: center; gap: 8px; margin: 3px 0 0; }
+.r3-keys li i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.r3-keys li b { margin-left: auto; font: 600 13px var(--mono); }
+.r3-drv { display: grid; grid-template-columns: 74px minmax(0, 1fr) 44px; gap: 6px; align-items: center; width: 100%; margin-top: 5px; padding: 4px 6px; border: 1.5px solid transparent; border-radius: 7px; background: none; font: 400 12px var(--font); color: var(--text-secondary); text-align: left; }
+button.r3-drv { cursor: pointer; border-color: var(--ink-soft); }
+button.r3-drv[aria-pressed="true"] { background: var(--lego-yellow); color: #2c2300; border-color: var(--ink-line); }
+.r3-drv .t { position: relative; height: 13px; }
+.r3-drv .t::before { content: ""; position: absolute; left: 30%; top: -3px; bottom: -3px; width: 1.5px; background: var(--ink-line); }
+.r3-drv .t i { position: absolute; top: 0; height: 100%; border-radius: 3px; }
+.r3-drv b { text-align: right; font: 600 12px var(--mono); color: var(--text-primary); }
+.r3-src { margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed var(--axis); font-size: 12px; line-height: 1.45; color: var(--text-muted); }
+.r3-panel input[type=range] { width: 100%; accent-color: var(--lego-green); height: 30px; margin: 4px 0 0; }
+.r3-split { display: flex; height: 22px; margin-top: 12px; border: 1.5px solid var(--ink-line); border-radius: 6px; overflow: hidden; }
+.r3-split i { display: block; height: 100%; }
+.r3-split .seen { background: var(--lego-red); }
+.r3-split .gone { background: #8ccf9b; }
+.r3-split .unk { flex: 1; background: repeating-linear-gradient(45deg, #d9d3c4 0 5px, #eee9dc 5px 10px); }
+.r3-legend { position: absolute; z-index: 2; left: 20px; bottom: 74px; display: flex; flex-direction: column; gap: 4px; max-width: 250px; font-size: 12px; background: rgba(255,253,249,.92); border: 1.5px solid var(--ink-line); border-radius: 9px; padding: 8px 10px; pointer-events: none; }
+.r3-ramp i { display: block; width: 180px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #2a6fd6, #8fc0e8, #efe3a6, #ee8a3c, #c91a09); }
+.r3-ramp div { display: flex; justify-content: space-between; width: 180px; color: var(--text-muted); }
+.r3-bar { position: absolute; z-index: 3; left: 20px; right: 20px; bottom: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.r3-dots { display: flex; gap: 6px; }
+.r3-dots button { width: 34px; height: 14px; padding: 0; border: 1.5px solid var(--ink-line); border-radius: 4px; background: #fff; cursor: pointer; }
+.r3-dots button.on { background: var(--ink-line); }
+.r3-dots button[aria-current="step"] { background: var(--lego-yellow); }
+.r3-count { margin-right: auto; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.r3-btn { font: 600 14px/1 var(--font); border: 2px solid var(--ink-line); background: var(--surface-raised); color: var(--text-primary); border-radius: 9px; padding: 11px 15px; box-shadow: 0 3px 0 var(--ink-line); cursor: pointer; }
+.r3-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+.r3-btn:disabled { opacity: .45; cursor: default; }
+.r3-btn.r3-primary { background: var(--ink-line); color: #fff; }
+.r3-honest { margin: 14px 0 0; font-size: 13px; color: var(--text-muted); }
+.r3-honest b { color: var(--text-primary); }
+.r3-flat { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); white-space: nowrap; font-size: 12px; background: var(--surface-raised); border: 1.5px solid var(--ink-line); border-radius: 8px; padding: 5px 10px; }
+@media (max-width: 980px) {
+  .r3-stage { height: auto; display: flex; flex-direction: column; }
+  .r3-head { position: static; order: 1; max-width: none; padding: 14px 14px 0; gap: 10px; }
+  .r3-guide { width: 60px; height: 60px; }
+  .r3-head p { font-size: 14px; }
+  .r3-view { position: relative; order: 2; height: 340px; }
+  .r3-legend { position: static; order: 3; max-width: none; margin: 0 14px; }
+  .r3-panel { position: static; order: 4; width: auto; max-height: none; margin: 12px 14px 0; }
+  .r3-bar { position: static; order: 5; padding: 14px 14px 18px; gap: 8px; }
+  .r3-count { width: 100%; }
+  .r3-btn { padding: 11px 12px; }
+  .r3-leader { display: none; }
+  .r3-flat { bottom: 6px; white-space: normal; width: 90%; text-align: center; }
+}

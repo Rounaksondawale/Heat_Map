@@ -2,12 +2,19 @@
 dashboard-lego.html and the live index.html are not modified (publishing = copying the preview over index.html).
 Usage: python dashboard-project/src/apply_finish.py      (run after apply_lego.py)"""
 import pathlib
+import re
 
 SRC = pathlib.Path(__file__).resolve().parent
 ROOT = SRC.parent
-LAYERS = ["finish", "flow"]   # visual finish (step 1); page flow: problem-first cards and Results tabs (step 2)
+LAYERS = ["finish", "flow", "replay"]   # step 1 visual finish; step 2 page flow; step 4 five-step 3D replay
 
 page = (ROOT / "dashboard-lego.html").read_text(encoding="utf-8")
+# step 4: the 3D replay takes the place of the scroll story (the scientist pictures stay in the page and
+# are used as the replay's guide; the old story script finds nothing to attach to and does nothing)
+replay = (SRC / "replay.html").read_text(encoding="utf-8").strip()
+page, n_story = re.subn(r'<section id="story" class="sec-block">.*?</section>', lambda m: replay, page, count=1, flags=re.S)
+assert n_story == 1, "story section not found"
+assert "three.js/r128/three.min.js" in page, "Three.js script tag missing"
 anchor = '<header class="topbar">'
 assert anchor in page, "header anchor not found"
 css = "".join('<style id="%s">\n%s</style>\n' % (n, (SRC / (n + ".css")).read_text(encoding="utf-8")) for n in LAYERS)
