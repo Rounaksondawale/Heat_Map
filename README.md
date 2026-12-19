@@ -1,4 +1,12 @@
 <div align="center">
+  <img src="./assets/banner.svg" alt="Heat_Map: urban heat hotspot mapping for India" width="100%">
+
+  **[▶ Live demo](https://urban-heat-india.vercel.app)** · U-Net on Landsat 8/9 · 50 Indian cities · R² 0.54 → 0.74 on 10 unseen cities
+</div>
+
+---
+
+<div align="center">
 
 # 🌴 HEAT_MAP 🔥
 ### `W A N T E D   L E V E L :   ★ ★ ★ ★ ★   H E A T S T R O K E`
